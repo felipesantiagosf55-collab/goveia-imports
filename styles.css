@@ -190,10 +190,18 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 #stage { left: 0; top: 0; perspective: 60em; }
 .moldura {
   position: relative; width: 15em; height: 20em;
-  border-radius: 1.6em; overflow: hidden;
+  border-radius: 1.6em;
   background: #cfd6e3;
   box-shadow: 0 2.2em 3.5em -1.6em rgba(15, 22, 40, .55), 0 .2em .6em rgba(15, 22, 40, .12);
   transform-origin: 50% 50%;
+}
+/* Recorte arredondado numa camada própria. Com overflow+border-radius
+   direto na moldura (que gira em 3D), o navegador do celular deixava as
+   fotos com cantos retos; o clip-path recorta sempre. */
+.moldura__corte {
+  position: absolute; inset: 0;
+  border-radius: inherit; overflow: hidden;
+  -webkit-clip-path: inset(0 round 1.6em); clip-path: inset(0 round 1.6em);
 }
 .foto {
   position: absolute; inset: 0; width: 100%; height: 100%;
@@ -408,3 +416,15 @@ a:hover > .rola > span, a:focus-visible > .rola > span { transform: translateY(-
 @media (prefers-reduced-motion: reduce) {
   .copy .w, .copy .pill, .copy .credito { transform: none !important; filter: none !important; }
 }
+
+/* =========================================================
+   Modo leve: telas de toque (celular e tablet)
+   Tira o que custa caro para o processador gráfico do celular
+   e não aparece sem mouse.
+   ========================================================= */
+.leve .cartao, .leve .cores, .leve .dica { -webkit-backdrop-filter: none; backdrop-filter: none; }
+.leve .cartao { background: rgba(255, 255, 255, .96); }
+.leve .cores { background: rgba(12, 16, 28, .78); }
+.leve .brilho, .leve .lupa, .leve .dica { display: none; }
+.leve .copy .w { filter: none; }
+.leve .foto { will-change: auto; }

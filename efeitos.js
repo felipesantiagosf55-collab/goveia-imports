@@ -31,7 +31,9 @@
   const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fino = matchMedia("(hover: hover) and (pointer: fine)").matches;
   const root = document.documentElement;
+  if (!fino) root.classList.add("leve");   // telas de toque: sem efeitos que pesam no celular
   const moldura = $(".moldura");
+  const corte = $(".moldura__corte");   // camada com as bordas arredondadas
   const ORDEM = ["iphone", "lacrado", "seminovo", "xiaomi", "moto", "porta"];
 
   /* Cursor do mouse (nulo quando não há mouse ou ele saiu da janela) */
@@ -126,7 +128,7 @@
       T.gx = mola(T.gx, ((ptr.x - (g.cx - w)) / (2 * w)) * 100, 10, dt);
       T.gy = mola(T.gy, ((ptr.y - (g.cy - h)) / (2 * h)) * 100, 10, dt);
     }
-    if (!reduz && g.introDone) rx += clamp(g.vel * .6, -9, 9);
+    if (fino && !reduz && g.introDone) rx += clamp(g.vel * .6, -9, 9);
 
     T.rx = mola(T.rx, rx, 7, dt);
     T.ry = mola(T.ry, ry, 7, dt);
@@ -172,7 +174,7 @@
   cores.innerHTML = `<span class="cores__nome" aria-live="polite">${CORES[0].nome}</span><div class="cores__lista">${
     CORES.map((c, i) => `<button type="button" class="cor" style="--c:${c.c}" data-i="${i}" aria-label="${c.nome}" aria-pressed="${i === 0}"></button>`).join("")
   }</div>`;
-  moldura.appendChild(cores);
+  corte.appendChild(cores);
   const nomeCor = $(".cores__nome", cores);
   let corAtual = 0, troca = null;
 
@@ -223,7 +225,7 @@
   dica.className = "dica";
   dica.setAttribute("aria-hidden", "true");
   dica.textContent = "Passe o mouse para inspecionar";
-  moldura.append(dica, lupa);
+  corte.append(dica, lupa);
   let lupaUsada = false, lupaFundo = "";
   const ZOOM = 2.4;
 
@@ -338,6 +340,7 @@
   const tela = document.createElement("canvas");
   tela.id = "confete";
   tela.setAttribute("aria-hidden", "true");
+  tela.style.visibility = "hidden";
   document.body.appendChild(tela);
   const ctx = tela.getContext("2d");
   let dpr = 1, pecas = [], sujo = false, estourou = false;
@@ -370,9 +373,10 @@
 
   function confete(dt) {
     if (!pecas.length) {
-      if (sujo) { ctx.clearRect(0, 0, tela.width, tela.height); sujo = false; }
+      if (sujo) { ctx.clearRect(0, 0, tela.width, tela.height); sujo = false; tela.style.visibility = "hidden"; }
       return;
     }
+    if (!sujo) tela.style.visibility = "visible";
     sujo = true;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, innerWidth, innerHeight);
@@ -429,27 +433,45 @@
      por ela. O texto passa por trás da foto (CSS) e some enquanto
      cruza, para nunca ficar ilegível em cima da imagem.
      ========================================================= */
-  const cruzam = $$(".painel h1, .painel h2, .copy");
-  let cruzouAntes = false;
+  // A posição de cada texto dentro do seu painel é medida só quando o
+  // layout muda; a cada quadro basta somar o deslocamento do painel.
+  // Assim não se força o navegador a recalcular o layout toda hora.
+  const cruzam = $$(".painel h1, .painel h2, .copy").map((el) => ({
+    el,
+    alvo: el.querySelector(".fold-visual") || el,   // #h5a/#h5b já usam opacity no próprio título
+    painel: el.closest(".painel"),
+    off: 0, h: 0, v: 1,
+  }));
+  function medirTextos() {
+    cruzam.forEach((c) => {
+      const r = c.el.getBoundingClientRect(), pr = c.painel.getBoundingClientRect();
+      c.off = r.top - pr.top;
+      c.h = r.height;
+    });
+  }
+  medirTextos();
+  addEventListener("resize", medirTextos);
+  if (document.fonts) document.fonts.ready.then(medirTextos);
+  const painelY = (p) => {
+    const m = /translate3d\(0px?, ?(-?[\d.]+)px/.exec(p.style.transform);
+    return m ? +m[1] : 0;
+  };
 
   function cruzar() {
     const g = G.g;
-    if (!g.mob) {
-      if (cruzouAntes) { cruzam.forEach((el) => { el.style.filter = ""; }); cruzouAntes = false; }
-      return;
-    }
-    cruzouAntes = true;
     const folga = 6;
     const topo = g.cy - 10 * g.fs - folga, base = g.cy + 10 * g.fs + folga;
-    cruzam.forEach((el) => {
-      const r = el.getBoundingClientRect();
+    cruzam.forEach((c) => {
       let v = 1;
-      if (r.height && r.bottom > topo && r.top < base) {
-        const sobre = (Math.min(r.bottom, base) - Math.max(r.top, topo)) / Math.min(r.height, base - topo);
-        v = clamp(1 - sobre * 2.5);
+      if (g.mob && c.h) {
+        const t = painelY(c.painel) + c.off, b = t + c.h;
+        if (b > topo && t < base) {
+          const sobre = (Math.min(b, base) - Math.max(t, topo)) / Math.min(c.h, base - topo);
+          v = clamp(1 - sobre * 2.5);
+        }
       }
-      const f = v >= 1 ? "" : `opacity(${v.toFixed(3)})`;
-      if (el.style.filter !== f) el.style.filter = f;
+      v = Math.round(v * 100) / 100;
+      if (v !== c.v) { c.v = v; c.alvo.style.opacity = v >= 1 ? "" : v; }
     });
   }
 

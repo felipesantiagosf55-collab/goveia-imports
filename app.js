@@ -103,7 +103,20 @@
 
     // Moldura: 15em x 20em (retrato 3:4)
     let fh;
-    if (mob) { fh = Math.min(H * .35, W * .8 * 4 / 3); cx = W * .5; cy = H * .47; }
+    if (mob) {
+      // A foto ocupa a faixa livre entre o título mais baixo e o texto mais alto
+      // de todas as seções, para nunca encostar neles quando a seção está parada.
+      const v = { hy: Math.max(84, H * .115), cb: H * .095 }, folga = 18;
+      let topo = 0, base = H;
+      [["#t1 h1", "#t1 .copy"], ["#t2 h2", "#t2 .copy"], ["#t3 h2", "#t3 .copy"], ["#g4 h2", "#g4 .copy"], ["#h5a", "#g5 .copy"]]
+        .forEach(([h, c]) => {
+          topo = Math.max(topo, v.hy + $(h).offsetHeight + folga);
+          base = Math.min(base, H - v.cb - $(c).offsetHeight - folga);
+        });
+      fh = Math.max(H * .2, Math.min(H * .35, W * .8 * 4 / 3, base - topo));
+      cx = W * .5;
+      cy = base - topo >= fh ? (topo + base) / 2 : H * .47;
+    }
     else { fh = Math.min(H * .54, W * .4); cx = W * .47; cy = H * .53; }
     fs = fh / 20;
     stage.style.fontSize = fs + "px";
@@ -120,6 +133,7 @@
   }
   layout();
   addEventListener("resize", layout);
+  if (document.fonts) document.fonts.ready.then(layout);   // medidas finais com a fonte carregada
 
   /* ---------- Estado da história ---------- */
   let state = 3;           // 3 = rolagem livre (seções 1–3); 4 e 5 = etapas
@@ -243,8 +257,7 @@
     document.fonts ? document.fonts.ready : null,
     primeira.decode ? primeira.decode().catch(() => {}) : null,
   ]).then(iniciarIntro);
-  setTimeout(iniciarIntro, 4000);
-  setTimeout(() => document.querySelectorAll(".reveal").forEach((r) => { r.style.opacity = 1; }), 4000);
+  setTimeout(iniciarIntro, 2500);   // se a foto demorar (rede lenta), a abertura começa mesmo assim
 
   /* ---------- Títulos que se desdobram como papel ----------
      Versão em JS puro do efeito FoldText (estilo "paper", por letra,

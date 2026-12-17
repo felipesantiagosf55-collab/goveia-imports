@@ -8,7 +8,8 @@
   <link rel="icon" href="favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -49,38 +50,41 @@
   <!-- Moldura fixa com as fotos; cada etapa da história revela uma foto -->
   <div id="stage">
     <div class="moldura">
-      <img class="foto foto--iphone" src="https://images.unsplash.com/photo-1764746218363-6cb017fcd926?w=800&q=80&auto=format" srcset="https://images.unsplash.com/photo-1764746218363-6cb017fcd926?w=500&q=80&auto=format 500w, https://images.unsplash.com/photo-1764746218363-6cb017fcd926?w=800&q=80&auto=format 800w, https://images.unsplash.com/photo-1764746218363-6cb017fcd926?w=1200&q=80&auto=format 1200w" sizes="(max-width: 820px) 70vw, 30vw" alt="iPhone 17 Pro laranja sobre uma mesa" style="object-position:38% 50%" decoding="async">
-      <img class="foto foto--lacrado" src="https://images.unsplash.com/photo-1702289613082-1252ec3eb5d4?w=800&q=80&auto=format" srcset="https://images.unsplash.com/photo-1702289613082-1252ec3eb5d4?w=500&q=80&auto=format 500w, https://images.unsplash.com/photo-1702289613082-1252ec3eb5d4?w=800&q=80&auto=format 800w, https://images.unsplash.com/photo-1702289613082-1252ec3eb5d4?w=1200&q=80&auto=format 1200w" sizes="(max-width: 820px) 70vw, 30vw" alt="iPhone novo saindo da caixa" style="object-position:50% 50%" decoding="async">
-      <img class="foto foto--seminovo" src="https://images.unsplash.com/photo-1639776738932-956082f0b704?w=800&q=80&auto=format" srcset="https://images.unsplash.com/photo-1639776738932-956082f0b704?w=500&q=80&auto=format 500w, https://images.unsplash.com/photo-1639776738932-956082f0b704?w=800&q=80&auto=format 800w, https://images.unsplash.com/photo-1639776738932-956082f0b704?w=1200&q=80&auto=format 1200w" sizes="(max-width: 820px) 70vw, 30vw" alt="iPhone aberto sendo revisado por um técnico de luvas" style="object-position:45% 50%" decoding="async">
-      <img class="foto foto--xiaomi" src="https://images.unsplash.com/photo-1655802334467-5591938e0c62?w=800&q=80&auto=format" srcset="https://images.unsplash.com/photo-1655802334467-5591938e0c62?w=500&q=80&auto=format 500w, https://images.unsplash.com/photo-1655802334467-5591938e0c62?w=800&q=80&auto=format 800w, https://images.unsplash.com/photo-1655802334467-5591938e0c62?w=1200&q=80&auto=format 1200w" sizes="(max-width: 820px) 70vw, 30vw" alt="Dois celulares Xiaomi lado a lado" style="object-position:42% 50%" decoding="async">
-      <img class="foto foto--moto" src="https://images.unsplash.com/photo-1648394794449-5dbe63f6a8b5?w=800&q=80&auto=format" srcset="https://images.unsplash.com/photo-1648394794449-5dbe63f6a8b5?w=500&q=80&auto=format 500w, https://images.unsplash.com/photo-1648394794449-5dbe63f6a8b5?w=800&q=80&auto=format 800w, https://images.unsplash.com/photo-1648394794449-5dbe63f6a8b5?w=1200&q=80&auto=format 1200w" sizes="(max-width: 820px) 70vw, 30vw" alt="Entregador de moto com baú" style="object-position:40% 50%" decoding="async">
-      <img class="foto foto--porta" src="https://images.unsplash.com/photo-1614018453562-77f6180ce036?w=800&q=80&auto=format" srcset="https://images.unsplash.com/photo-1614018453562-77f6180ce036?w=500&q=80&auto=format 500w, https://images.unsplash.com/photo-1614018453562-77f6180ce036?w=800&q=80&auto=format 800w, https://images.unsplash.com/photo-1614018453562-77f6180ce036?w=1200&q=80&auto=format 1200w" sizes="(max-width: 820px) 70vw, 30vw" alt="Pacote entregue na porta de casa" style="object-position:72% 55%" decoding="async">
-      <div class="sombra-int" aria-hidden="true"></div>
-      <div class="brilho" aria-hidden="true"></div>
+      <!-- O recorte arredondado fica numa camada própria: assim o celular respeita as bordas -->
+      <div class="moldura__corte">
+        <img class="foto foto--iphone" src="https://images.unsplash.com/photo-1764746218363-6cb017fcd926?w=800&q=80&auto=format" srcset="https://images.unsplash.com/photo-1764746218363-6cb017fcd926?w=500&q=80&auto=format 500w, https://images.unsplash.com/photo-1764746218363-6cb017fcd926?w=800&q=80&auto=format 800w, https://images.unsplash.com/photo-1764746218363-6cb017fcd926?w=1200&q=80&auto=format 1200w" sizes="(max-width: 820px) 70vw, 30vw" alt="iPhone 17 Pro laranja sobre uma mesa" style="object-position:38% 50%" fetchpriority="high">
+        <img class="foto foto--lacrado" src="https://images.unsplash.com/photo-1702289613082-1252ec3eb5d4?w=800&q=80&auto=format" srcset="https://images.unsplash.com/photo-1702289613082-1252ec3eb5d4?w=500&q=80&auto=format 500w, https://images.unsplash.com/photo-1702289613082-1252ec3eb5d4?w=800&q=80&auto=format 800w, https://images.unsplash.com/photo-1702289613082-1252ec3eb5d4?w=1200&q=80&auto=format 1200w" sizes="(max-width: 820px) 70vw, 30vw" alt="iPhone novo saindo da caixa" style="object-position:50% 50%" decoding="async">
+        <img class="foto foto--seminovo" src="https://images.unsplash.com/photo-1639776738932-956082f0b704?w=800&q=80&auto=format" srcset="https://images.unsplash.com/photo-1639776738932-956082f0b704?w=500&q=80&auto=format 500w, https://images.unsplash.com/photo-1639776738932-956082f0b704?w=800&q=80&auto=format 800w, https://images.unsplash.com/photo-1639776738932-956082f0b704?w=1200&q=80&auto=format 1200w" sizes="(max-width: 820px) 70vw, 30vw" alt="iPhone aberto sendo revisado por um técnico de luvas" style="object-position:45% 50%" decoding="async">
+        <img class="foto foto--xiaomi" src="https://images.unsplash.com/photo-1655802334467-5591938e0c62?w=800&q=80&auto=format" srcset="https://images.unsplash.com/photo-1655802334467-5591938e0c62?w=500&q=80&auto=format 500w, https://images.unsplash.com/photo-1655802334467-5591938e0c62?w=800&q=80&auto=format 800w, https://images.unsplash.com/photo-1655802334467-5591938e0c62?w=1200&q=80&auto=format 1200w" sizes="(max-width: 820px) 70vw, 30vw" alt="Dois celulares Xiaomi lado a lado" style="object-position:42% 50%" decoding="async">
+        <img class="foto foto--moto" src="https://images.unsplash.com/photo-1648394794449-5dbe63f6a8b5?w=800&q=80&auto=format" srcset="https://images.unsplash.com/photo-1648394794449-5dbe63f6a8b5?w=500&q=80&auto=format 500w, https://images.unsplash.com/photo-1648394794449-5dbe63f6a8b5?w=800&q=80&auto=format 800w, https://images.unsplash.com/photo-1648394794449-5dbe63f6a8b5?w=1200&q=80&auto=format 1200w" sizes="(max-width: 820px) 70vw, 30vw" alt="Entregador de moto com baú" style="object-position:40% 50%" decoding="async">
+        <img class="foto foto--porta" src="https://images.unsplash.com/photo-1614018453562-77f6180ce036?w=800&q=80&auto=format" srcset="https://images.unsplash.com/photo-1614018453562-77f6180ce036?w=500&q=80&auto=format 500w, https://images.unsplash.com/photo-1614018453562-77f6180ce036?w=800&q=80&auto=format 800w, https://images.unsplash.com/photo-1614018453562-77f6180ce036?w=1200&q=80&auto=format 1200w" sizes="(max-width: 820px) 70vw, 30vw" alt="Pacote entregue na porta de casa" style="object-position:72% 55%" decoding="async">
+        <div class="sombra-int" aria-hidden="true"></div>
+        <div class="brilho" aria-hidden="true"></div>
 
 
-      <div class="cartao cartao--bat" aria-hidden="true">
-        <div class="bt-anel">
-          <svg viewBox="0 0 100 100"><circle class="bt-trilho" cx="50" cy="50" r="42"/><circle class="bt-valor" cx="50" cy="50" r="42"/></svg>
-          <span class="bt-pct">0%</span>
+        <div class="cartao cartao--bat" aria-hidden="true">
+          <div class="bt-anel">
+            <svg viewBox="0 0 100 100"><circle class="bt-trilho" cx="50" cy="50" r="42"/><circle class="bt-valor" cx="50" cy="50" r="42"/></svg>
+            <span class="bt-pct">0%</span>
+          </div>
+          <div class="bt-info">
+            <p class="bt-titulo">Saúde da bateria</p>
+            <ul class="bt-lista">
+              <li>Face ID</li>
+              <li>Câmeras</li>
+              <li>Tela e toque</li>
+              <li>Procedência</li>
+            </ul>
+          </div>
         </div>
-        <div class="bt-info">
-          <p class="bt-titulo">Saúde da bateria</p>
-          <ul class="bt-lista">
-            <li>Face ID</li>
-            <li>Câmeras</li>
-            <li>Tela e toque</li>
-            <li>Procedência</li>
-          </ul>
-        </div>
-      </div>
 
-      <div class="cartao cartao--notif" aria-hidden="true">
-        <span class="nt-ico">G</span>
-        <div class="nt-txt">
-          <b>Goveia Express</b>
-          <span class="nt-a">Seu pedido saiu para entrega.</span>
-          <span class="nt-b">Pedido entregue. Aproveite!</span>
+        <div class="cartao cartao--notif" aria-hidden="true">
+          <span class="nt-ico">G</span>
+          <div class="nt-txt">
+            <b>Goveia Express</b>
+            <span class="nt-a">Seu pedido saiu para entrega.</span>
+            <span class="nt-b">Pedido entregue. Aproveite!</span>
+          </div>
         </div>
       </div>
     </div>
